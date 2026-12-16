@@ -1,34 +1,38 @@
 # Skills
 
-This repository holds agent skills for OpenCode.
-Each skill provides a concise workflow or reference tailored to engineering, operations, and planning tasks.
-
+Reusable agent skills for software engineering and OpenCode workflows.
 Skills under `skills/engineering/`, `skills/workflow/`, and `skills/tools/` are harness-agnostic.
 Skills under `skills/opencode/` depend on OpenCode tools, plugins, or subagent wiring.
 
 ## Installation
 
-Install all skills with GitHub CLI:
+Install all skills for OpenCode, or install a single harness-agnostic skill for another agent (such as `claude-code`, `codex`, or `cursor`):
 
 ```sh
+# All skills for OpenCode
 gh skill install gotenksIN/skills --all --agent opencode --scope user --force
+
+# Single skill for another agent
+gh skill install gotenksIN/skills engineering/codebase-design --agent claude-code --scope user
 ```
 
-Or add a local checkout directly to `opencode.json`:
+List available skills or update installed skills:
 
-```json
-{
-  "skills": ["~/Projects/skills/skills"]
-}
+```sh
+gh skill install gotenksIN/skills
+gh skill update --all
 ```
 
-OpenCode reloads the configuration automatically.
-Run `/reload` or start a new session if the skills do not appear.
+OpenCode reloads installed skills automatically.
+Run `/reload` or start a new session if a skill does not appear.
 
 Several `skills/opencode/` workflows delegate to custom OpenCode subagents (`reasoner`, `coder`, and `code-reviewer`) alongside the built-in `explore` subagent.
 Configure those subagents and allow subagent delegation in your OpenCode setup to run those workflows end to end.
 
 ## Available skills
+
+`model` skills trigger automatically when relevant.
+`@user` skills run only when you invoke them explicitly with `@<skill-id>` (for example, `@modularity-audit`).
 
 | Skill ID | Category | Invocation | Purpose |
 | --- | --- | --- | --- |
