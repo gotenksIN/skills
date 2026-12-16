@@ -3,12 +3,18 @@
 This repository holds agent skills for OpenCode.
 Each skill provides a concise workflow or reference tailored to engineering, operations, and planning tasks.
 
-Skills under `skills/engineering/` and `skills/workflow/` are harness-agnostic.
+Skills under `skills/engineering/`, `skills/workflow/`, and `skills/tools/` are harness-agnostic.
 Skills under `skills/opencode/` depend on OpenCode tools, plugins, or subagent wiring.
 
 ## Installation
 
-Add the `skills` directory to `opencode.json`:
+Install all skills with GitHub CLI:
+
+```sh
+gh skill install gotenksIN/skills --all --agent opencode --scope user --force
+```
+
+Or add a local checkout directly to `opencode.json`:
 
 ```json
 {
@@ -30,6 +36,7 @@ Configure those subagents and allow subagent delegation in your OpenCode setup t
 | `contract-testing` | `engineering` | `model` | Derive and write public-seam contract, boundary, and characterization tests. |
 | `diagnosing-bugs` | `engineering` | `model` | Diagnose root causes through falsifiable hypotheses or static trace analysis. |
 | `domain-modeling` | `workflow` | `model` | Maintain canonical domain glossaries and high-signal architectural decision records. |
+| `antigravity-cli` | `tools` | `model` | Run Antigravity CLI (`agy`) headless, streaming, MCP, plugin, and conversation commands. |
 | `git-commit` | `opencode` | `model` | Enforce Git commit baselines, guard rules, and message formatting. |
 | `agent-ipc` | `opencode` | `model` | Exchange mid-run status, blockers, and decisions across OpenCode sessions. |
 | `grill` | `opencode` | `model` | Stress-test plans, specs, and decisions through structured frontier questions. |
