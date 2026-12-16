@@ -38,6 +38,7 @@ Configure those subagents and allow subagent delegation in your OpenCode setup t
 | `spec` | `opencode` | `@user` | Synthesize or audit verifiable IEEE 830 specifications and use-case flows. |
 | `review-branch` | `opencode` | `@user` | Run parallel code-standards and spec-traceability reviews on a diff. |
 | `quality-audit` | `opencode` | `@user` | Audit operational readiness across reliability, security, efficiency, and portability. |
+| `repo-prune` | `opencode` | `@user` | Prune redundant docs, agent instructions, and low-value tests in two phases. |
 
 ## Validation
 
