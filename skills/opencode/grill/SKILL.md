@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Relentlessly stress-test a plan, spec, architecture, or decision when the user asks to grill them or pressure-test an idea.
+description: 'Use whenever the user says "grill me", "resume grilling", "keep grilling", or asks to interview them or pressure-test a plan, spec, architecture, or decision.'
 ---
 
 # Grill
