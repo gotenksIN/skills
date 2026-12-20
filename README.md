@@ -6,6 +6,8 @@ Skills under `skills/opencode/` depend on OpenCode tools or plugins (`git-commit
 
 ## Installation
 
+### With GitHub CLI
+
 Install all skills for OpenCode, or install a single harness-agnostic skill for another agent (such as `claude-code`, `codex`, or `cursor`):
 
 ```sh
@@ -14,13 +16,28 @@ gh skill install gotenksIN/skills --all --agent opencode --scope user --force
 
 # Single skill for another agent
 gh skill install gotenksIN/skills engineering/codebase-design --agent claude-code --scope user
-```
 
-List available skills or update installed skills:
-
-```sh
+# List available skills or update installed skills
 gh skill install gotenksIN/skills
 gh skill update --all
+```
+
+### With skills CLI
+
+Install interactively, target a single skill, or update installed skills with [`skills`](https://skills.sh) (pass `-g` for user-wide installs):
+
+```sh
+# Interactive install
+npx skills add gotenksIN/skills
+
+# Single skill for a specific agent (user-wide)
+npx skills add gotenksIN/skills --skill codebase-design -a claude-code -g
+
+# All skills for OpenCode (user-wide)
+npx skills add gotenksIN/skills --all -a opencode -g -y
+
+# Update installed skills
+npx skills update
 ```
 
 OpenCode reloads installed skills automatically.
