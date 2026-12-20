@@ -1,6 +1,6 @@
 ---
 name: agent-ipc
-description: Send and read inter-agent messages over OpenCode IPC (opencode api) for mid-run findings, blockers, decisions, and steering.
+description: 'Use whenever the user asks to use IPC, talk to, message, tell, ping, steer, check on, or read messages from another OpenCode session or worktree, list active sessions, check a session inbox, or coordinate mid-run findings, blockers, and decisions across agents via opencode api.'
 ---
 
 # Inter-agent messaging
@@ -14,6 +14,7 @@ Use inter-agent messaging (IPC) for actionable mid-run findings, blockers, decis
 - Check the service: `opencode service status`, `opencode api get /api/info`.
 - List active sessions: `opencode api get /api/session/active`.
   Session IDs start with `ses_`; the current session ID is in `$OPENCODE_SESSION_ID`.
+  When the user refers to a session informally by name, title, repo, or directory, resolve its `ses_` ID from the active sessions list before sending.
 - Send a message: `opencode api post /api/session/<sessionID>/prompt --data '{"text":"STATUS: ses_<senderID> ...","delivery":"steer"}'`.
   - Use `"delivery":"steer"` by default for subagent coordination: actionable findings, dependency handoffs, blockers, decisions, and corrections.
     It injects the message into a running session mid-turn so the recipient can assess it before continuing with stale assumptions.
