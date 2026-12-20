@@ -22,9 +22,9 @@ Perform a standalone, read-only two-axis review of a diff without editing files 
 
 ## Step 2 — Run Both Axes in Parallel
 
-Spawn `code-reviewer` and `reasoner` in parallel with the exact repo path, diff target, file list, and strict read-only scope:
+Run two independent read-only review passes in parallel (via dedicated subagents when available, or separate read-only passes otherwise) with the exact repo path, diff target, file list, and strict read-only scope:
 
-- **Axis 1 — Standards & Engineering Risk (`code-reviewer`)**:
+- **Axis 1 — Standards & Engineering Risk (independent read-only review agent)**:
   - Correctness, edge cases, and regressions.
   - Project standards, coupling/connascence smells, and unaccounted ripple effects.
   - ISO 9126 reliability and security risks (error handling, resource leaks, auth, injection).
@@ -34,7 +34,7 @@ Spawn `code-reviewer` and `reasoner` in parallel with the exact repo path, diff 
     - Enforceable rules written only as prose instead of linter, type, or structural checks.
     - Newly added tests of private internals, static types, framework defaults, or mock call sequences/internal state.
 
-- **Axis 2 — Spec Traceability & Scope (`reasoner`)**:
+- **Axis 2 — Spec Traceability & Scope (strong reasoning agent)**:
   - Requirement-by-requirement traceability against the resolved spec/issue.
   - Missing alternative, exception, timeout, or retry flows.
   - Scope creep, unrequested abstractions, or unmet acceptance criteria.
@@ -50,5 +50,5 @@ Present Axis 1 and Axis 2 in separate, unmerged sections so each verdict remains
 
 ## Completion Criteria
 
-- Both parallel subagents complete on the exact same diff target with zero repository mutations.
+- Both review axes complete on the exact same diff target with zero repository mutations.
 - Findings from Axis 1 and Axis 2 are reported side-by-side without merging or dropping either axis's verdict.
