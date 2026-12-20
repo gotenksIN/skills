@@ -11,7 +11,7 @@ Complete each stage's completion criterion before advancing.
 
 ## Stage 1 — Reverse-Engineer Circuits & Data Dictionary
 
-Dispatch parallel `explore` shards partitioned by entry point, subsystem, or data boundary to trace the live implementation:
+Dispatch parallel fast, lightweight read-only discovery shards partitioned by entry point, subsystem, or data boundary (or trace them directly when subagents are unavailable) to map the live implementation:
 
 1. **Local units**: inspect entry points, state owners, I/O adapters, and error/retry paths.
 2. **Global linear execution circuits**: stitch each end-to-end flow from trigger to persistence/side effect, noting hidden callbacks, background workers, and ordering assumptions.
@@ -21,7 +21,7 @@ Dispatch parallel `explore` shards partitioned by entry point, subsystem, or dat
 
 ## Stage 2 — Five-View Blast Radius
 
-Pass the Stage 1 circuits and Data Dictionary to `reasoner` to analyze ripple effects across all five views:
+Pass the Stage 1 circuits and Data Dictionary to a strong reasoning agent (or run a dedicated read-only analysis pass) to analyze ripple effects across all five views:
 
 1. **Contract**: public APIs, CLI flags, schemas, wire formats, error codes, and downstream consumers.
 2. **Module / Data**: internal callers, shared mutable state, migrations, caches, and implicit invariants.
@@ -44,7 +44,7 @@ Load `contract-testing` and pin existing observable behavior before altering str
 
 ## Stage 4 — Incremental Expand-Contract Execution
 
-Execute the slice plan one slice at a time via `coder`:
+Execute the slice plan one slice at a time via an implementation agent (or directly when subagents are unavailable):
 
 - Keep each slice small, behavior-preserving (or explicitly contract-versioned), and independently verifiable.
 - Prefer encoding discovered invariants in types, linters, or structural checks rather than prose docs.
