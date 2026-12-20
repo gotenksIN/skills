@@ -14,8 +14,8 @@ Operate in one of two modes based on user input:
 ## Workflow
 
 1. **Gather context without guessing**:
-   - Dispatch `explore` for existing codebase contracts, schemas, `GLOSSARY.md`, and ADRs instead of asking the user for discoverable repo facts.
-   - Resolve genuine product frontiers (behavior choices, thresholds, scope cuts) using the OpenCode `question` tool—one frontier per `questions[]` entry, recommended option first with `(Recommended)`.
+   - Use a fast, lightweight read-only discovery agent (or direct read-only search) for existing codebase contracts, schemas, `GLOSSARY.md`, and ADRs instead of asking the user for discoverable repo facts.
+   - Resolve genuine product frontiers (behavior choices, thresholds, scope cuts) via your interactive user-question tool when available (or concise multiple-choice prompts otherwise)—one frontier per question entry, recommended option first with `(Recommended)`.
 
 2. **Enforce IEEE 830 verifiability** (apply to every requirement):
    - **Unambiguous & quantified**: replace fuzzy qualifiers ("fast", "graceful", "scalable", "reasonable", "appropriate") with measurable thresholds, concrete error states, and exact boundary values.
